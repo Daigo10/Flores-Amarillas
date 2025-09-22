@@ -1,0 +1,179 @@
+body {
+    background-color: #2a0a38;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                      radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                      radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+                      radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 3px, transparent 50px);
+    background-size: 500px 500px, 300px 300px, 200px 200px, 150px 150px;
+    background-position: 0 0, 40px 60px, 100px 150px, -20px 0;
+    animation: move-stars 100s linear infinite;
+}
+
+@keyframes move-stars {
+    from {
+        background-position: 0 0, 40px 60px, 100px 150px, -20px 0;
+    }
+    to {
+        background-position: 500px 500px, 340px 560px, 600px 650px, 480px 500px;
+    }
+}
+
+
+.flowers-container {
+    position: relative;
+    width: 600px; /* Aumentamos el ancho para más espacio */
+    height: 500px;
+    transform: scale(0.9);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 50px;
+}
+
+.flower {
+    position: absolute;
+    bottom: 0;
+    opacity: 0;
+    animation: fade-in 1s forwards;
+}
+
+/* Posiciones individuales y retrasos para cada flor */
+/* ¡Estos son los valores que se han modificado! */
+.flower1 { left: 50%; bottom: 100px; animation-delay: 1s; z-index: 7; transform: rotate(0deg); }
+.flower2 { left: 40%; bottom: 80px; animation-delay: 1.5s; z-index: 6; transform: rotate(-10deg); }
+.flower3 { left: 60%; bottom: 80px; animation-delay: 2s; z-index: 6; transform: rotate(10deg); }
+.flower4 { left: 30%; bottom: 60px; animation-delay: 2.5s; z-index: 5; transform: rotate(-20deg); }
+.flower5 { left: 70%; bottom: 60px; animation-delay: 3s; z-index: 5; transform: rotate(20deg); }
+.flower6 { left: 20%; bottom: 40px; animation-delay: 3.5s; z-index: 4; transform: rotate(-30deg); }
+.flower7 { left: 80%; bottom: 40px; animation-delay: 4s; z-index: 4; transform: rotate(30deg); }
+
+.petals {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    transform: scale(0);
+    animation: bloom 2s forwards;
+    background: repeating-conic-gradient(#ffd700 0% 5%, transparent 5% 10%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+}
+
+.petals::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-conic-gradient(#ffd700 0% 5%, transparent 5% 10%);
+    border-radius: 50%;
+    transform: rotate(15deg);
+}
+
+
+.center {
+    width: 50px;
+    height: 50px;
+    background-color: #8b4513;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.7),
+                inset 2px 2px 5px rgba(255,255,255,0.4),
+                inset -2px -2px 5px rgba(0,0,0,0.8);
+    animation: spin-center 8s linear infinite;
+}
+
+.center::before {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(#5a2e0a 30%, #4a270a 60%, transparent 70%);
+    border-radius: 50%;
+    z-index: 11;
+}
+
+.stem {
+    width: 8px;
+    height: 180px;
+    background-color: #556b2f;
+    position: absolute;
+    bottom: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    border-radius: 4px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.leaf {
+    width: 40px;
+    height: 90px;
+    background-color: #556b2f;
+    border-radius: 0 80% 0 80%;
+    position: absolute;
+    bottom: -120px;
+    z-index: -1;
+    opacity: 0.9;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.leaf1 {
+    left: 20%;
+    transform: rotate(-45deg);
+}
+
+.leaf2 {
+    right: 20%;
+    transform: rotate(45deg);
+}
+
+.message {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 2em;
+    opacity: 0;
+    animation: fade-in-message 1.5s forwards;
+    animation-delay: 5s;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 20px rgba(255,215,0,0.5);
+}
+
+@keyframes bloom {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fade-in-message {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
